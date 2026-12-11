@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Default Cove server URL. Keep preview here until production hosting is ready, or override with COVE_BASE_URL when running android/build.sh. -->
+    <string name="cove_base_url" translatable="false">https://cove-zdij2v-preview.freebuff.site</string>
+</resources>

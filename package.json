@@ -1,0 +1,16 @@
+{
+  "name": "cove",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --config wrangler.jsonc --port 8788 --ip 127.0.0.1 --local --persist-to .wrangler/state",
+    "start": "wrangler dev --config wrangler.jsonc --port 8788 --ip 127.0.0.1 --local --persist-to .wrangler/state",
+    "check": "node scripts/check.mjs",
+    "deploy:preflight": "node scripts/deploy-preflight.mjs",
+    "deploy": "node scripts/deploy-guard.mjs",
+    "android:build": "bash android/build.sh"
+  },
+  "devDependencies": {
+    "wrangler": "^4.42.0"
+  }
+}

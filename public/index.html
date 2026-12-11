@@ -1,0 +1,1365 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Cove — your own private space</title>
+    <meta name="description" content="Cove is a private, fast chat platform for dedicated spaces, direct messages, polls, temporary conversations, and media sharing." />
+    <meta name="application-name" content="Cove" />
+    <meta name="theme-color" content="#0a0b0f" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://cove-zdij2v-preview.freebuff.site/" />
+    <meta property="og:site_name" content="Cove" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Cove — your own private space" />
+    <meta property="og:description" content="Create your own private chat space, direct message friends, share media, run polls, and host temporary conversations on Cove." />
+    <meta property="og:url" content="https://cove-zdij2v-preview.freebuff.site/" />
+    <meta property="og:image" content="https://cove-zdij2v-preview.freebuff.site/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Cove logo and tagline: Your own private space" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Cove — your own private space" />
+    <meta name="twitter:description" content="Create your own private chat space, direct message friends, share media, run polls, and host temporary conversations on Cove." />
+    <meta name="twitter:image" content="https://cove-zdij2v-preview.freebuff.site/og-image.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Cove" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Cove",
+        "alternateName": "Cove Chat",
+        "url": "https://cove-zdij2v-preview.freebuff.site/",
+        "image": "https://cove-zdij2v-preview.freebuff.site/og-image.png",
+        "description": "Private chat spaces, direct messaging, interactive polls, temporary conversations, and media sharing.",
+        "applicationCategory": "CommunicationApplication",
+        "operatingSystem": "Web, Android"
+      }
+    </script>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="boot" class="boot">
+      <span class="boot__ring" aria-hidden="true"></span>
+      <span class="boot__label">Opening Cove…</span>
+    </div>
+
+    <!-- ------------------------------------------------------------ accounts -->
+    <main id="auth" class="gate is-hidden">
+      <div class="gate__glow" aria-hidden="true"></div>
+      <form id="auth-form" class="card gate__card" autocomplete="on" novalidate>
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span class="brand__name">Cove</span>
+        </div>
+
+        <h1 id="auth-title" class="gate__title">Log in to Cove</h1>
+        <p id="auth-sub" class="gate__sub">
+          One account, every device. Your spaces, messages and photos stay yours.
+        </p>
+
+        <label class="field">
+          <span class="field__label">Email</span>
+          <input
+            id="auth-email"
+            class="input"
+            type="email"
+            inputmode="email"
+            autocomplete="email"
+            placeholder="you@example.com"
+            required
+          />
+        </label>
+
+        <label id="auth-password-field" class="field">
+          <span class="field__label">Password</span>
+          <input
+            id="auth-password"
+            class="input"
+            type="password"
+            autocomplete="current-password"
+            placeholder="At least 6 characters"
+            minlength="6"
+          />
+        </label>
+
+        <label id="auth-confirm-field" class="field is-hidden">
+          <span class="field__label">Confirm password</span>
+          <input
+            id="auth-password-confirm"
+            class="input"
+            type="password"
+            autocomplete="new-password"
+            placeholder="Type it again"
+            minlength="6"
+          />
+        </label>
+
+        <label id="auth-username-field" class="field is-hidden">
+          <span class="field__label">Username</span>
+          <input
+            id="auth-username"
+            class="input"
+            type="text"
+            autocomplete="username"
+            placeholder="arru_16"
+            maxlength="20"
+            pattern="[a-zA-Z0-9_]{3,20}"
+          />
+        </label>
+
+        <label id="auth-remember-field" class="check">
+          <input id="auth-remember" type="checkbox" checked />
+          <span>Remember me on this device</span>
+        </label>
+
+        <p id="auth-error" class="error" role="alert" hidden></p>
+
+        <button id="auth-submit" class="btn btn--primary btn--block" type="submit">
+          <span id="auth-label">Log in</span>
+        </button>
+        <button id="auth-switch" class="btn btn--ghost btn--block" type="button">
+          New here? Create an account
+        </button>
+        <button id="auth-forgot" class="btn btn--link" type="button">Forgot password?</button>
+        <button id="auth-guest-btn" class="btn btn--ghost btn--block" type="button">Continue as Guest</button>
+        <button id="auth-cancel" class="btn btn--ghost btn--block is-hidden" type="button">
+          Cancel and go back
+        </button>
+      </form>
+
+      <div id="auth-verify" class="card__verify is-hidden" style="margin-top:12px;">
+        <p class="hint" id="auth-verify-msg">We sent a confirmation link to your email. Open it to finish signing up.</p>
+        <button id="auth-resend" class="btn btn--ghost btn--block" type="button">Resend verification email</button>
+        <p id="auth-resend-status" class="hint" hidden></p>
+        <button id="auth-verify-back" class="btn btn--link" type="button">Back to log in</button>
+      </div>
+
+      <form id="guest-panel" class="card gate__card is-hidden" novalidate>
+        <h2 style="margin:0 0 8px;">Continue as Guest</h2>
+        <p class="hint" style="margin:0 0 14px;">Join a space temporarily without creating an account.</p>
+        <label class="field">
+          <span>Enter Space ID</span>
+          <input id="guest-space-input" class="input" type="text" placeholder="e.g. class-crew" autocomplete="off" required />
+        </label>
+        <label class="field">
+          <span>Choose Display Name</span>
+          <input id="guest-name-input" class="input" type="text" maxlength="32" placeholder="Your display name" autocomplete="off" required />
+        </label>
+        <p id="guest-error" class="error" role="alert" hidden></p>
+        <button id="guest-join-btn" class="btn btn--primary btn--block" type="submit">Join Space</button>
+        <button id="guest-back-btn" class="btn btn--ghost btn--block" type="button">Back to Login</button>
+      </form>
+    </main>
+
+    <!-- -------------------------------------------------------------- landing -->
+    <main id="home" class="gate is-hidden">
+      <div class="gate__glow" aria-hidden="true"></div>
+      <div class="card gate__card">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span class="brand__name">Cove</span>
+        </div>
+
+        <h1 id="home-title" class="gate__title">Your own corner of the internet</h1>
+        <p id="home-sub" class="gate__sub">
+          Create a space and share its ID, or join a space someone gave you. Your account stays
+          signed in on this device until you log out.
+        </p>
+
+        <div class="home-account">
+          <span id="home-email" class="home-account__email"></span>
+          <button id="home-logout" class="btn btn--ghost btn--small" type="button">Log out</button>
+        </div>
+
+        <div id="home-mine" class="home-recall is-hidden">
+          <p class="home-recall__label">My spaces</p>
+          <ul id="home-mine-list" class="spaces-list"></ul>
+        </div>
+
+        <div id="home-joined" class="home-recall is-hidden">
+          <p class="home-recall__label">Joined spaces</p>
+          <ul id="home-joined-list" class="spaces-list"></ul>
+        </div>
+
+        <p id="home-recall-note" class="hint"></p>
+
+        <p id="home-new" class="home-recall__label home-new is-hidden">Start something new</p>
+        <div class="choices">
+          <button id="go-create" class="choice" type="button">
+            <strong>Create your own space</strong>
+            <span>Name it and we'll generate a unique space ID you can share.</span>
+          </button>
+          <button id="go-join" class="choice" type="button">
+            <strong>Join a space</strong>
+            <span>Enter the space ID someone shared with you, and your name.</span>
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- --------------------------------------------------------------- create -->
+    <main id="create-screen" class="gate is-hidden">
+      <div class="gate__glow" aria-hidden="true"></div>
+      <form id="create-form" class="card gate__card" autocomplete="off" novalidate>
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span class="brand__name">Cove</span>
+        </div>
+
+        <h1 class="gate__title">Create your space</h1>
+        <p class="gate__sub">
+          We'll generate a unique space ID from this name. Your own name must be unique
+          inside the space, like a username.
+        </p>
+
+        <label class="field">
+          <span class="field__label">Space name</span>
+          <input
+            id="space-name"
+            name="spaceName"
+            class="input"
+            placeholder="Design Crew"
+            autocomplete="off"
+            maxlength="40"
+            required
+          />
+        </label>
+
+        <label class="field">
+          <span class="field__label">Your name</span>
+          <input
+            id="create-name"
+            name="name"
+            class="input"
+            placeholder="aman"
+            autocomplete="nickname"
+            maxlength="24"
+            required
+          />
+        </label>
+
+        <p id="create-error" class="error" role="alert" hidden></p>
+
+        <button id="create-submit" class="btn btn--primary btn--block" type="submit">
+          <span id="create-label">Create space</span>
+        </button>
+
+        <button id="create-back" class="btn btn--ghost btn--block" type="button">Back</button>
+      </form>
+    </main>
+
+    <!-- ----------------------------------------------------------------- join -->
+    <main id="gate" class="gate is-hidden">
+      <div class="gate__glow" aria-hidden="true"></div>
+      <form id="join-form" class="card gate__card" autocomplete="off" novalidate>
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span class="brand__name">Cove</span>
+        </div>
+
+        <h1 id="gate-title" class="gate__title">Join a space</h1>
+        <p id="gate-sub" class="gate__sub">
+          Enter the space ID someone shared with you, then pick a name that nobody else in
+          the space is using.
+        </p>
+
+        <button id="continue-btn" class="btn btn--primary btn--block is-hidden" type="button">
+          Continue as <span id="continue-name">you</span>
+        </button>
+        <p id="gate-or" class="gate__foot is-hidden">or join with a space ID</p>
+
+        <label id="code-field" class="field">
+          <span class="field__label">Space ID</span>
+          <input
+            id="code"
+            name="code"
+            class="input input--code"
+            placeholder="design-crew-k3f9"
+            autocomplete="off"
+            autocapitalize="none"
+            spellcheck="false"
+            inputmode="text"
+            maxlength="48"
+            required
+          />
+        </label>
+
+        <label class="field">
+          <span class="field__label">Your name</span>
+          <input
+            id="name"
+            name="name"
+            class="input"
+            placeholder="aman"
+            autocomplete="nickname"
+            maxlength="24"
+            required
+          />
+        </label>
+
+        <p id="gate-error" class="error" role="alert" hidden></p>
+
+        <button id="join-submit" class="btn btn--ghost btn--block" type="submit">
+          <span id="join-label">Join space</span>
+        </button>
+
+        <button id="join-back" class="btn btn--ghost btn--block" type="button">Back to start</button>
+
+        <p id="gate-foot" class="gate__foot">Names are unique inside each space.</p>
+      </form>
+    </main>
+
+    <!-- ------------------------------------------------------------- the space -->
+    <div id="app" class="app is-hidden">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar__brand">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span class="brand__name">Cove</span>
+        </div>
+        <nav class="sidebar__nav">
+          <button class="sidebar__item sidebar__item--active" data-view="space" type="button" id="nav-space">
+            <span class="sidebar__icon">⌂</span> Space
+          </button>
+          <button class="sidebar__item" type="button" id="nav-catchup">
+            <span class="sidebar__icon">✨</span> Catch-up
+            <span class="sidebar__badge" id="catchup-badge" hidden></span>
+          </button>
+          <button class="sidebar__item" type="button" id="nav-saved">
+            <span class="sidebar__icon">🔖</span> Saved
+          </button>
+          <button class="sidebar__item" type="button" id="nav-reminders">
+            <span class="sidebar__icon">⏰</span> Reminders
+            <span class="sidebar__badge" id="reminders-badge" hidden></span>
+          </button>
+          <button class="sidebar__item" type="button" id="nav-scheduled">
+            <span class="sidebar__icon">📮</span> Scheduled
+          </button>
+          <div class="sidebar__section">Friends</div>
+          <button class="sidebar__item" data-view="friends" type="button" id="nav-friends">
+            <span class="sidebar__icon">@</span> Friends
+            <span class="sidebar__badge" id="friends-badge" hidden></span>
+          </button>
+          <div class="sidebar__section">Direct messages</div>
+          <div id="dm-requests" class="sidebar__list sidebar__requests"></div>
+          <div id="dm-list" class="sidebar__list"></div>
+          <button class="sidebar__item sidebar__item--muted" type="button" id="new-dm-btn">+ New message</button>
+          <div class="sidebar__section sidebar__section--row">
+            <span>Spaces</span>
+            <button
+              id="new-space-btn"
+              class="sidebar__add"
+              type="button"
+              aria-label="Create or join a space"
+              title="Create or join a space"
+            >
+              +
+            </button>
+          </div>
+          <div id="space-list" class="sidebar__list"></div>
+        </nav>
+        <div class="sidebar__profile" id="profile-btn">
+          <span class="avatar" id="profile-avatar">?</span>
+          <div class="sidebar__profile-info">
+            <span class="sidebar__profile-name" id="profile-name">User</span>
+            <span class="sidebar__profile-user" id="profile-username">@username</span>
+          </div>
+          <button class="icon-btn" id="profile-settings-btn" type="button" aria-label="Settings">⚙</button>
+        </div>
+      </aside>
+      <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+      <div class="app__main">
+      <header class="topbar">
+        <button
+          id="sidebar-toggle"
+          class="icon-btn sidebar-toggle"
+          type="button"
+          aria-label="Open menu"
+          aria-controls="sidebar"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path
+              d="M4 7h16M4 12h16M4 17h16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+
+        <div class="brand brand--small">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span class="brand__name">Cove</span>
+        </div>
+
+        <span id="space-icon" class="space-label__icon is-hidden" aria-hidden="true"></span>
+        <div id="space-label" class="space-label"></div>
+
+        <div class="topbar__right">
+          <button id="search-btn" class="chip chip--btn" type="button" title="Search messages">
+            🔍 Search
+          </button>
+          <button id="pulse-btn" class="chip chip--btn" type="button" title="Space Pulse — temporary activity cards">
+            ⚡ Pulse
+          </button>
+          <button id="events-btn" class="chip chip--btn" type="button" title="Space Events — shared schedules">
+            📅 Events
+          </button>
+          <button id="temp-conv-btn" class="chip chip--btn" type="button" title="Temporary Conversations inside this space">
+            Temporary Conversation
+          </button>
+          <button id="member-count" class="chip chip--btn" type="button" title="See who's in this space">
+            0 members
+          </button>
+          <button id="share-btn" class="btn btn--ghost" type="button">Share</button>
+          <button id="guest-leave-btn" class="btn btn--ghost is-hidden" type="button" title="End this guest session">Leave space</button>
+          <div class="me">
+            <button id="me-btn" class="avatar-btn" type="button" aria-haspopup="true" aria-expanded="false">
+              <span id="me-initial" class="avatar">A</span>
+            </button>
+            <div id="me-menu" class="menu is-hidden">
+              <div class="menu__head">
+                <span id="me-name" class="menu__name"></span>
+                <span id="me-role" class="menu__role"></span>
+              </div>
+              <button id="me-profile-btn" class="menu__item" type="button">Edit profile</button>
+              <div class="menu__label">Accounts</div>
+              <div id="me-accounts" class="menu__accounts"></div>
+              <button id="me-add-account" class="menu__item" type="button">+ Add account</button>
+              <button id="spaces-btn" class="menu__item" type="button">Your spaces</button>
+              <button id="leave-space-btn" class="menu__item menu__item--danger is-hidden" type="button">
+                Leave space
+              </button>
+              <button id="logout-btn" class="menu__item menu__item--danger" type="button">Log out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div id="net-banner" class="net-banner is-hidden" role="status" aria-live="polite">
+        <span id="net-banner-text">Offline — drafts are saved locally.</span>
+        <button id="net-retry-btn" class="btn btn--ghost btn--small" type="button">Retry now</button>
+      </div>
+
+      <main class="stage">
+        <section class="thread">
+          <div id="temp-conv-bar" class="temp-bar is-hidden" aria-label="Temporary conversations"></div>
+          <div id="temp-room-banner" class="temp-banner is-hidden" aria-label="Active temporary conversation">
+            <div class="temp-banner__info">
+              <span class="temp-pill">Temporary</span>
+              <strong id="temp-room-name"></strong>
+              <span id="temp-room-meta" class="temp-banner__meta"></span>
+              <span id="temp-room-desc" class="temp-banner__desc"></span>
+            </div>
+            <div class="temp-banner__actions">
+              <button id="temp-room-delete" class="btn btn--ghost btn--small btn--danger-ghost is-hidden" type="button">Close</button>
+              <button id="temp-room-exit" class="btn btn--ghost btn--small" type="button">Back to space</button>
+            </div>
+          </div>
+          <div id="pulse-bar" class="pulse-bar is-hidden" aria-label="Space pulse activities"></div>
+          <div id="pinned-bar" class="pinned is-hidden" aria-label="Pinned messages"></div>
+          <div id="messages" class="messages" aria-live="polite"></div>
+          <button id="space-new-msgs-btn" class="new-msgs-pill is-hidden" type="button">New Messages ↓</button>
+
+          <div id="jump-latest-bar" class="jump-latest is-hidden">
+            <span>Viewing messages around a jumped result</span>
+            <button id="jump-latest-btn" class="btn btn--ghost btn--small" type="button">Jump to latest</button>
+          </div>
+          <div id="space-typing" class="typing-bar is-hidden" aria-live="polite"></div>
+
+          <form id="composer" class="composer">
+            <div id="reply-bar" class="replybar is-hidden">
+              <span class="replybar__mark" aria-hidden="true">↩</span>
+              <div class="replybar__text">
+                <strong id="reply-name"></strong>
+                <span id="reply-snippet"></span>
+              </div>
+              <button id="reply-cancel" class="icon-btn" type="button" aria-label="Cancel reply">✕</button>
+            </div>
+
+            <div id="pending" class="pending is-hidden"></div>
+
+            <div class="composer__row">
+              <button id="attach-btn" class="composer__tool" type="button" title="Attach files" aria-label="Attach files">
+                +
+              </button>
+              <button id="emoji-btn" class="composer__tool" type="button" title="Emoji" aria-label="Emoji">
+                ☺
+              </button>
+              <button
+                id="gif-btn"
+                class="composer__tool composer__tool--text"
+                type="button"
+                title="Search GIFs"
+                aria-label="Search GIFs"
+              >
+                GIF
+              </button>
+              <button id="space-voice-btn" class="composer__tool" type="button" title="Record voice message" aria-label="Record voice message">🎤</button>
+              <button id="space-schedule-btn" class="composer__tool" type="button" title="Schedule message" aria-label="Schedule message">⏰</button>
+              <button
+                id="poll-btn"
+                class="composer__tool composer__tool--text"
+                type="button"
+                title="Create Poll"
+                aria-label="Create Poll"
+              >
+                Poll
+              </button>
+
+              <textarea
+                id="composer-input"
+                class="composer__input"
+                placeholder="Message the space…"
+                rows="1"
+                maxlength="4000"
+              ></textarea>
+
+              <button id="draft-clear-btn" class="draft-clear-btn is-hidden" type="button" title="Clear saved draft" aria-label="Clear draft">✕ Draft</button>
+
+              <button id="send-btn" class="composer__send" type="submit" aria-label="Send message">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                  <path
+                    d="M4 12l15-7-4.5 7L19 19z"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+
+            <div id="emoji-panel" class="picker is-hidden">
+              <div id="emoji-grid" class="emoji-grid"></div>
+            </div>
+
+            <div id="gif-panel" class="picker picker--gif is-hidden"></div>
+          </form>
+
+          <input id="file-input" class="is-hidden" type="file" multiple />
+        </section>
+
+        <aside class="people">
+          <div class="people__head">
+            <h2 class="people__title">In this space</h2>
+            <button id="people-close" class="icon-btn people__close" type="button" aria-label="Close members">
+              ✕
+            </button>
+          </div>
+          <ul id="member-list" class="people__list"></ul>
+        </aside>
+      </main>
+
+      <section id="dm-view" class="dm-view is-hidden" aria-label="Direct messages">
+        <div id="dm-empty" class="dm-empty">
+          <div class="dm-empty__mark" aria-hidden="true">✉</div>
+          <h2>Your conversations</h2>
+          <p>Select a friend to start chatting.</p>
+        </div>
+
+        <div id="dm-thread" class="dm-thread is-hidden">
+          <header class="dm-head">
+            <button id="dm-back" class="icon-btn dm-back" type="button" aria-label="Back to conversations">←</button>
+            <button id="dm-profile-open" class="dm-head__person" type="button" title="View profile">
+              <span id="dm-avatar" class="avatar avatar--lg"></span>
+              <span class="dm-head__meta">
+                <strong id="dm-name"></strong>
+                <span id="dm-username" class="dm-head__handle"></span>
+                <span id="dm-status" class="dm-head__status"></span>
+              </span>
+            </button>
+            <button id="dm-search-btn" class="btn btn--ghost btn--small" type="button" title="Search this DM">🔍 Search</button>
+            <button id="dm-info" class="btn btn--ghost btn--small" type="button">Profile</button>
+          </header>
+
+          <div id="dm-messages" class="dm-messages" aria-live="polite"></div>
+          <button id="dm-new-msgs-btn" class="new-msgs-pill is-hidden" type="button">New Messages ↓</button>
+
+          <div id="dm-jump-latest-bar" class="jump-latest is-hidden">
+            <span>Viewing messages around a jumped result</span>
+            <button id="dm-jump-latest-btn" class="btn btn--ghost btn--small" type="button">Jump to latest</button>
+          </div>
+          <div id="dm-typing" class="typing-bar is-hidden" aria-live="polite"></div>
+
+          <form id="dm-composer" class="composer dm-composer">
+            <div id="dm-reply-preview" class="composer__reply is-hidden">
+              <div class="composer__reply-body">
+                <strong id="dm-reply-name"></strong>
+                <span id="dm-reply-text"></span>
+              </div>
+              <button id="dm-reply-cancel" class="composer__reply-cancel" type="button" aria-label="Cancel reply">×</button>
+            </div>
+            <div id="dm-pending" class="pending"></div>
+            <div class="composer__row">
+              <button id="dm-attach" class="composer__tool" type="button" title="Attach files" aria-label="Attach files">+</button>
+              <button id="dm-emoji" class="composer__tool" type="button" title="Emoji" aria-label="Emoji">☺</button>
+              <button id="dm-gif" class="composer__tool composer__tool--text" type="button" title="Search GIFs" aria-label="Search GIFs">GIF</button>
+              <button id="dm-voice-btn" class="composer__tool" type="button" title="Record voice message" aria-label="Record voice message">🎤</button>
+              <button id="dm-schedule-btn" class="composer__tool" type="button" title="Schedule message" aria-label="Schedule message">⏰</button>
+              <textarea id="dm-input" class="composer__input" placeholder="Message…" rows="1" maxlength="4000"></textarea>
+              <button id="dm-draft-clear-btn" class="draft-clear-btn is-hidden" type="button" title="Clear saved draft" aria-label="Clear draft">✕ Draft</button>
+              <button id="dm-send" class="composer__send" type="submit" aria-label="Send message">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12l15-7-4.5 7L19 19z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </button>
+            </div>
+
+            <div id="dm-emoji-panel" class="picker is-hidden"><div id="dm-emoji-grid" class="emoji-grid"></div></div>
+            <div id="dm-gif-panel" class="picker picker--gif is-hidden"></div>
+          </form>
+        </div>
+
+        <input id="dm-file-input" class="is-hidden" type="file" multiple />
+      </section>
+      </div>
+    </div>
+
+    <!-- --------------------------------------------------------------- share -->
+    <dialog id="share-dialog" class="dialog">
+      <div class="dialog__head">
+        <div>
+          <h2 class="dialog__title">Invite people</h2>
+          <p class="dialog__sub">Anyone with this space ID can join.</p>
+        </div>
+        <button id="share-close" class="icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <div class="field">
+        <span class="field__label">Space ID</span>
+        <code id="share-id" class="share__code"></code>
+      </div>
+
+      <div class="field">
+        <span class="field__label">Link</span>
+        <input id="share-link" class="input input--small" readonly />
+      </div>
+
+      <div class="share__actions">
+        <button id="copy-id" class="btn btn--primary" type="button">Copy ID</button>
+        <button id="copy-link" class="btn btn--ghost" type="button">Copy link</button>
+      </div>
+      <p class="hint">Send either one. New people pick their own name when they arrive.</p>
+    </dialog>
+
+    <!-- --------------------------------------------------------- your spaces -->
+    <dialog id="spaces-dialog" class="dialog">
+      <div class="dialog__head">
+        <div>
+          <h2 class="dialog__title">Your spaces</h2>
+          <p class="dialog__sub">Every space this device created or joined.</p>
+        </div>
+        <button id="spaces-close" class="icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <ul id="spaces-list" class="spaces-list"></ul>
+      <p id="spaces-note" class="hint"></p>
+    </dialog>
+
+    <!-- -------------------------------------------------------------- rename -->
+    <dialog id="rename-dialog" class="dialog">
+      <div class="dialog__head">
+        <div>
+          <h2 class="dialog__title">Rename space</h2>
+          <p class="dialog__sub">Only the space name changes. The space ID stays the same.</p>
+        </div>
+        <button id="rename-close" class="icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <form id="rename-form" autocomplete="off" novalidate>
+        <label class="field">
+          <span class="field__label">Space name</span>
+          <input id="rename-input" class="input" maxlength="40" required />
+        </label>
+        <p id="rename-id" class="hint"></p>
+        <p id="rename-error" class="error" role="alert" hidden></p>
+        <div class="share__actions">
+          <button id="rename-save" class="btn btn--primary" type="submit">Save name</button>
+          <button id="rename-cancel" class="btn btn--ghost" type="button">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- ---------------------------------------------------------- guest mode -->
+    <dialog id="guest-mode-dialog" class="dialog">
+      <div class="dialog__head">
+        <div>
+          <h2 class="dialog__title">Guest mode</h2>
+          <p class="dialog__sub">Let people join this space without an account.</p>
+        </div>
+        <button id="guest-mode-close" class="icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <label class="check">
+        <input id="guest-mode-toggle" type="checkbox" />
+        <span>Allow guests to join with the space ID</span>
+      </label>
+      <p class="hint">
+        Guests can read and send messages in this space only. They can't open direct messages or other spaces.
+      </p>
+      <p id="guest-mode-error" class="error" role="alert" hidden></p>
+      <div class="share__actions">
+        <button id="guest-mode-save" class="btn btn--primary" type="button">Save</button>
+        <button id="guest-mode-cancel" class="btn btn--ghost" type="button">Cancel</button>
+      </div>
+    </dialog>
+
+    <!-- ------------------------------------------------------- space picture -->
+    <dialog id="space-picture-dialog" class="dialog space-picture-dialog">
+      <div class="dialog__head">
+        <div>
+          <h2 class="dialog__title">Space picture</h2>
+          <p class="dialog__sub" id="space-picture-name">Change the picture members see.</p>
+        </div>
+        <button id="space-picture-close" class="icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <div class="space-picture-preview" id="space-picture-preview" aria-live="polite"></div>
+      <p class="hint" id="space-picture-hint">PNG, JPG or WebP up to 10 MB. Cove crops it to a square 512 × 512 picture.</p>
+      <p id="space-picture-error" class="error" role="alert" hidden></p>
+
+      <div class="share__actions">
+        <button id="space-picture-choose" class="btn btn--ghost" type="button">Choose picture</button>
+        <button id="space-picture-save" class="btn btn--primary" type="button" disabled>Save picture</button>
+        <button id="space-picture-remove" class="btn btn--danger-ghost" type="button" hidden>Remove picture</button>
+        <button id="space-picture-cancel" class="btn btn--ghost" type="button">Cancel</button>
+      </div>
+    </dialog>
+
+    <div id="ctx-menu" class="ctx is-hidden" role="menu"></div>
+    <div id="reaction-picker" class="reaction-picker is-hidden"></div>
+
+    <dialog id="reset-dialog" class="dialog">
+      <div class="dialog__head">
+        <div>
+          <h2 class="dialog__title">Set a new password</h2>
+          <p class="dialog__sub">Choose a new password for your account.</p>
+        </div>
+      </div>
+      <form id="reset-form" autocomplete="off" novalidate>
+        <label class="field"><span class="field__label">New password</span>
+          <input id="reset-password" class="input" type="password" minlength="6" required />
+        </label>
+        <label class="field"><span class="field__label">Confirm</span>
+          <input id="reset-confirm" class="input" type="password" minlength="6" required />
+        </label>
+        <p id="reset-error" class="error" role="alert" hidden></p>
+        <div class="share__actions">
+          <button id="reset-save" class="btn btn--primary" type="submit">Save password</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- username setup -->
+    <dialog id="username-dialog" class="dialog">
+      <div class="dialog__head">
+        <div>
+          <h2 class="dialog__title">Choose your username</h2>
+          <p class="dialog__sub">This is your unique identity across Cove.</p>
+        </div>
+      </div>
+      <form id="username-form" autocomplete="off">
+        <label class="field">
+          <span class="field__label">Username</span>
+          <input id="username-input" class="input" maxlength="20" placeholder="arru_16" required />
+        </label>
+        <p id="username-error" class="error" role="alert" hidden></p>
+        <p id="username-hint" class="hint">3-20 chars: letters, numbers, underscores. Case-insensitive.</p>
+        <div class="share__actions">
+          <button id="username-save" class="btn btn--primary" type="submit">Save username</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- friends view -->
+    <dialog id="friends-dialog" class="dialog dialog--wide">
+      <div class="dialog__head">
+        <div>
+          <h2 class="dialog__title">Friends</h2>
+          <p class="dialog__sub">Search people by username and manage requests.</p>
+        </div>
+        <button id="friends-close" class="icon-btn" type="button" aria-label="Close">x</button>
+      </div>
+      <div class="friends-tabs">
+        <button class="tab-btn is-active" data-tab="all">All</button>
+        <button class="tab-btn" data-tab="pending">Pending</button>
+        <button class="tab-btn" data-tab="sent">Sent</button>
+        <button class="tab-btn" data-tab="blocked">Blocked</button>
+      </div>
+      <div class="field">
+        <input id="friend-search" class="input" type="search" placeholder="Search by username..." />
+      </div>
+      <div id="friend-search-results" class="list"></div>
+      <div id="friends-content" class="list"></div>
+    </dialog>
+
+    <!-- ---------------------------------------------------------- profile card -->
+    <dialog id="profile-card" class="dialog profile-card">
+      <button id="profile-card-close" class="icon-btn profile-card__close" type="button" aria-label="Close">✕</button>
+      <div id="profile-card-banner" class="profile-card__banner"></div>
+      <div class="profile-card__head">
+        <span id="profile-card-avatar" class="avatar avatar--xl">?</span>
+        <div class="profile-card__identity">
+          <h2 id="profile-card-name">Profile</h2>
+          <p id="profile-card-username" class="profile-card__handle"></p>
+          <p id="profile-card-status" class="profile-card__status"></p>
+        </div>
+      </div>
+      <div id="profile-card-body" class="profile-card__body"></div>
+      <div id="profile-card-spaces" class="profile-card__spaces"></div>
+      <div id="profile-card-actions" class="profile-card__actions"></div>
+    </dialog>
+
+    <dialog id="image-viewer" class="image-viewer">
+      <button id="image-viewer-close" class="icon-btn image-viewer__close" type="button" aria-label="Close">✕</button>
+      <img id="image-viewer-img" alt="Image preview" />
+    </dialog>
+
+    <!-- per-space / per-friend notifications -->
+    <dialog id="notif-dialog" class="dialog dialog--small notif-dialog">
+      <div class="dialog__head">
+        <div>
+          <h2 id="notif-title" class="dialog__title">Notifications</h2>
+          <p id="notif-sub" class="dialog__sub"></p>
+        </div>
+        <button id="notif-close" class="icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="notif-prefs">
+        <label class="field">
+          <span class="field__label">Alert level</span>
+          <select id="notif-level" class="input">
+            <option value="all">All messages</option>
+            <option value="mentions">Mentions only (@you)</option>
+            <option value="muted">Muted</option>
+          </select>
+        </label>
+        <label class="notif-pref">
+          <span class="notif-pref__copy"><strong>Notification badge</strong><small>Show an unread count for this conversation or space.</small></span>
+          <input id="notif-badge" type="checkbox" />
+        </label>
+        <label class="notif-pref">
+          <span class="notif-pref__copy"><strong>Notification sound</strong><small>Play a short chime when a new message arrives.</small></span>
+          <input id="notif-sound" type="checkbox" />
+        </label>
+      </div>
+      <p id="notif-status" class="hint" aria-live="polite"></p>
+      <div class="share__actions">
+        <button id="notif-done" class="btn btn--primary btn--small" type="button">Done</button>
+      </div>
+    </dialog>
+
+    <!-- per-space display name -->
+    <dialog id="display-name-dialog" class="dialog dialog--small">
+      <div class="dialog__head">
+        <div>
+          <h2 id="display-name-title" class="dialog__title">Display name</h2>
+          <p class="dialog__sub">This changes your name only inside this space, not your global profile.</p>
+        </div>
+        <button id="display-name-close" class="icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <form id="display-name-form" autocomplete="off">
+        <label class="field"><span class="field__label">Name in this space</span>
+          <input id="display-name-input" class="input" maxlength="40" required />
+        </label>
+        <p id="display-name-status" class="hint" aria-live="polite"></p>
+        <div class="share__actions">
+          <button id="display-name-save" class="btn btn--primary btn--small" type="submit">Save name</button>
+          <button id="display-name-cancel" class="btn btn--ghost btn--small" type="button">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- admin/owner banned list -->
+    <dialog id="banned-dialog" class="dialog dialog--small">
+      <div class="dialog__head">
+        <div>
+          <h2 id="banned-title" class="dialog__title">Banned users</h2>
+          <p class="dialog__sub">Admins and the owner can unban members here.</p>
+        </div>
+        <button id="banned-close" class="icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <div id="banned-list" class="banned-list"></div>
+      <p id="banned-status" class="hint" aria-live="polite"></p>
+    </dialog>
+
+    <!-- temporary conversation creation -->
+    <dialog id="temp-conv-dialog" class="dialog dialog--small">
+      <div class="dialog__head">
+        <div>
+          <h2 class="dialog__title">Temporary Conversation</h2>
+          <p class="dialog__sub">Open a short-lived room inside this space. All messages and files automatically expire after 48 hours.</p>
+        </div>
+        <button id="temp-conv-close" class="icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <div id="temp-conv-availability" class="temp-cooldown-box"></div>
+      <form id="temp-conv-form" autocomplete="off">
+        <label class="field">
+          <span class="field__label">Conversation name</span>
+          <input id="temp-conv-name" class="input" maxlength="48" placeholder="Weekend trip planning" required />
+        </label>
+        <label class="field">
+          <span class="field__label">Description (optional)</span>
+          <textarea id="temp-conv-desc" class="input" rows="2" maxlength="240" placeholder="What is this temporary room for?"></textarea>
+        </label>
+        <p class="hint">Expires automatically 48 hours after creation. Every account can create 1 Temporary Conversation every 7 days across all spaces.</p>
+        <p id="temp-conv-error" class="error" role="alert" hidden></p>
+        <div class="share__actions">
+          <button id="temp-conv-submit" class="btn btn--primary btn--small" type="submit">Create Temporary Conversation</button>
+          <button id="temp-conv-cancel" class="btn btn--ghost btn--small" type="button">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- poll creation -->
+    <dialog id="poll-dialog" class="dialog dialog--small">
+      <div class="dialog__head">
+        <div>
+          <h2 class="dialog__title">Create Poll</h2>
+          <p class="dialog__sub">Ask the space a question. Votes update live.</p>
+        </div>
+        <button id="poll-close" class="icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <form id="poll-form" autocomplete="off">
+        <label class="field">
+          <span class="field__label">Question</span>
+          <input id="poll-question" class="input" maxlength="280" placeholder="What should we do tonight?" required />
+        </label>
+        <div class="field">
+          <span class="field__label">Options</span>
+          <div id="poll-options-list" class="poll-options-editor"></div>
+          <button id="poll-add-option" class="btn btn--ghost btn--small" type="button">+ Add option</button>
+        </div>
+        <label class="check">
+          <input id="poll-multi" type="checkbox" />
+          <span>Allow multiple choices</span>
+        </label>
+        <label class="field">
+          <span class="field__label">Expiration (optional)</span>
+          <select id="poll-expiry" class="input">
+            <option value="">No expiration (open until closed)</option>
+            <option value="60">1 hour</option>
+            <option value="360">6 hours</option>
+            <option value="1440">24 hours</option>
+            <option value="2880">48 hours</option>
+            <option value="10080">7 days</option>
+          </select>
+        </label>
+        <p id="poll-error" class="error" role="alert" hidden></p>
+        <div class="share__actions">
+          <button id="poll-submit" class="btn btn--primary btn--small" type="submit">Create Poll</button>
+          <button id="poll-cancel" class="btn btn--ghost btn--small" type="button">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- settings -->
+    <dialog id="settings-dialog" class="dialog dialog--wide">
+      <div class="dialog__head">
+        <div>
+          <h2 class="dialog__title">You</h2>
+          <p class="dialog__sub">Your profile, account and preferences.</p>
+        </div>
+        <button id="settings-close" class="icon-btn" type="button" aria-label="Close">x</button>
+      </div>
+
+      <div class="settings-tabs" role="tablist">
+        <button class="tab-btn is-active" data-stab="profile" type="button">Profile</button>
+        <button class="tab-btn" data-stab="account" type="button">Account</button>
+        <button class="tab-btn" data-stab="privacy" type="button">Privacy</button>
+        <button class="tab-btn" data-stab="notifications" type="button">Notifications</button>
+        <button class="tab-btn" data-stab="appearance" type="button">Appearance</button>
+        <button class="tab-btn" data-stab="accounts" type="button">Accounts</button>
+      </div>
+
+      <div class="settings-sections">
+        <section data-spane="profile">
+          <div class="profile-banner-edit">
+            <span id="settings-banner" class="profile-banner-edit__image"></span>
+            <div class="profile-edit__actions">
+              <button id="settings-banner-upload" class="btn btn--ghost btn--small" type="button">Upload banner</button>
+              <button id="settings-banner-remove" class="btn btn--ghost btn--small" type="button">Remove</button>
+            </div>
+          </div>
+          <div class="profile-edit">
+            <span id="settings-avatar" class="avatar avatar--lg">?</span>
+            <div class="profile-edit__actions">
+              <button id="settings-avatar-upload" class="btn btn--ghost btn--small" type="button">Upload picture</button>
+              <button id="settings-avatar-remove" class="btn btn--ghost btn--small" type="button">Remove</button>
+            </div>
+          </div>
+          <p id="settings-handle" class="hint"></p>
+          <label class="field"><span class="field__label">Display name</span><input id="settings-display-name" class="input" maxlength="40" /></label>
+          <label class="field"><span class="field__label">Username (global)</span><input id="settings-username" class="input" maxlength="20" /></label>
+          <label class="field"><span class="field__label">Bio</span><textarea id="settings-bio" class="input" maxlength="280"></textarea></label>
+          <div class="profile-grid">
+            <label class="field"><span class="field__label">Pronouns</span><input id="settings-pronouns" class="input" maxlength="40" placeholder="Optional" /></label>
+            <label class="field"><span class="field__label">Location</span><input id="settings-location" class="input" maxlength="80" placeholder="Optional" /></label>
+          </div>
+          <label class="field"><span class="field__label">Interests</span><textarea id="settings-interests" class="input" maxlength="240" placeholder="Optional — games, music, design…"></textarea></label>
+          <div class="profile-grid">
+            <label class="field"><span class="field__label">Website</span><input id="settings-website" class="input" maxlength="200" placeholder="https://" /></label>
+            <label class="field"><span class="field__label">Date of birth</span><input id="settings-dob" class="input" type="date" /></label>
+          </div>
+          <label class="check"><input id="settings-dob-exact" type="checkbox" /><span>Show my exact date of birth to people who can see it</span></label>
+
+          <div class="settings-subsection">
+            <div class="settings-subsection__title">Who can see each field</div>
+            <div class="profile-visibility">
+              <label class="field"><span class="field__label">Bio</span><select id="settings-show-bio" class="input"><option value="everyone">Everyone</option><option value="friends">Friends only</option><option value="private">Only me</option></select></label>
+              <label class="field"><span class="field__label">Pronouns</span><select id="settings-show-pronouns" class="input"><option value="everyone">Everyone</option><option value="friends">Friends only</option><option value="private">Only me</option></select></label>
+              <label class="field"><span class="field__label">Location</span><select id="settings-show-location" class="input"><option value="everyone">Everyone</option><option value="friends">Friends only</option><option value="private">Only me</option></select></label>
+              <label class="field"><span class="field__label">Interests</span><select id="settings-show-interests" class="input"><option value="everyone">Everyone</option><option value="friends">Friends only</option><option value="private">Only me</option></select></label>
+              <label class="field"><span class="field__label">Website</span><select id="settings-show-website" class="input"><option value="everyone">Everyone</option><option value="friends">Friends only</option><option value="private">Only me</option></select></label>
+              <label class="field"><span class="field__label">Date of birth</span><select id="settings-show-dob" class="input"><option value="everyone">Everyone</option><option value="friends">Friends only</option><option value="private">Only me</option></select></label>
+              <label class="field"><span class="field__label">Mutual spaces</span><select id="settings-show-mutual" class="input"><option value="everyone">Everyone</option><option value="friends">Friends only</option><option value="private">Only me</option></select></label>
+            </div>
+          </div>
+
+          <div class="share__actions">
+            <button id="settings-save-profile" class="btn btn--primary btn--small" type="button">Save profile</button>
+            <button id="settings-preview-profile" class="btn btn--ghost btn--small" type="button">Preview my profile</button>
+          </div>
+        </section>
+
+        <section data-spane="account" class="is-hidden">
+          <div class="settings-card">
+            <h3>Email</h3>
+            <p id="settings-email" class="hint"></p>
+          </div>
+          <div class="settings-card">
+            <h3>Change password</h3>
+            <label class="field"><span class="field__label">New password</span><input id="settings-password-new" class="input" type="password" autocomplete="new-password" minlength="6" /></label>
+            <label class="field"><span class="field__label">Confirm new password</span><input id="settings-password-confirm" class="input" type="password" autocomplete="new-password" minlength="6" /></label>
+            <button id="settings-password-save" class="btn btn--primary btn--small" type="button">Update password</button>
+          </div>
+          <div class="settings-card">
+            <h3>Session</h3>
+            <button id="settings-logout" class="btn btn--ghost btn--small btn--danger-ghost" type="button">Sign out</button>
+            <p class="hint">Signing out ends this account's session on this device and forgets it here. Your other saved accounts are not affected.</p>
+          </div>
+        </section>
+
+        <section data-spane="privacy" class="is-hidden">
+          <label class="field"><span class="field__label">Who can send friend requests</span>
+            <select id="settings-privacy-fr" class="input"><option value="everyone">Everyone</option><option value="friends">Friends of friends</option><option value="nobody">Nobody</option></select>
+          </label>
+          <label class="field"><span class="field__label">Who can message me</span>
+            <select id="settings-privacy-msg" class="input"><option value="everyone">Everyone</option><option value="friends">Friends only</option><option value="requests">Message requests only</option></select>
+          </label>
+          <label class="field"><span class="field__label">Online status visibility</span>
+            <select id="settings-privacy-online" class="input"><option value="everyone">Everyone</option><option value="friends">Friends only</option><option value="nobody">Nobody</option></select>
+          </label>
+          <button id="settings-save-privacy" class="btn btn--primary btn--small" type="button">Save privacy</button>
+        </section>
+
+        <section data-spane="notifications" class="is-hidden">
+          <label class="check"><input id="settings-notif-messages" type="checkbox" /><span>New direct messages</span></label>
+          <label class="check"><input id="settings-notif-requests" type="checkbox" /><span>Friend requests</span></label>
+          <label class="check"><input id="settings-notif-accepts" type="checkbox" /><span>Accepted requests</span></label>
+          <label class="check"><input id="settings-notif-unread" type="checkbox" /><span>Unread space messages</span></label>
+          <div class="settings-subsection">
+            <div class="settings-subsection__title">Per-space notifications</div>
+            <p class="hint">Each space has its own badge and sound settings. These are saved to your account for this platform.</p>
+            <div id="settings-space-notifications" class="space-notif-list"></div>
+          </div>
+          <label class="check"><input id="settings-sound" type="checkbox" /><span>Notification sound</span></label>
+          <div class="settings-subsection">
+            <div class="settings-subsection__title">Quiet hours (Do Not Disturb)</div>
+            <p class="hint">Suppress notification sounds during your scheduled quiet hours without losing unread badges or messages.</p>
+            <label class="check"><input id="settings-dnd-enabled" type="checkbox" /><span>Enable scheduled quiet hours</span></label>
+            <div class="profile-grid">
+              <label class="field"><span class="field__label">Start time</span><input id="settings-dnd-start" class="input" type="time" value="22:00" /></label>
+              <label class="field"><span class="field__label">End time</span><input id="settings-dnd-end" class="input" type="time" value="07:00" /></label>
+            </div>
+          </div>
+          <button id="settings-save-notifications" class="btn btn--primary btn--small" type="button">Save notifications</button>
+        </section>
+
+        <section data-spane="appearance" class="is-hidden">
+          <div id="theme-preview" class="theme-preview" data-preview-theme="dark" data-preview-accent="violet" data-preview-layout="comfortable">
+            <div class="theme-preview__head">
+              <strong>Live Preview</strong>
+              <span class="feature-pill">Accent sample</span>
+            </div>
+            <div class="theme-preview__msgs">
+              <div class="theme-preview__bubble theme-preview__bubble--in">Hey! Did the new Cove theme just drop?</div>
+              <div class="theme-preview__bubble theme-preview__bubble--out">Looks super clean across every panel ✨</div>
+            </div>
+          </div>
+          <label class="field"><span class="field__label">Theme mode</span>
+            <select id="settings-theme" class="input">
+              <option value="dark">Dark (default)</option>
+              <option value="light">Light</option>
+              <option value="midnight">Midnight</option>
+              <option value="amoled">AMOLED Black</option>
+              <option value="system">System Default</option>
+            </select>
+          </label>
+          <div class="field">
+            <span class="field__label">Colour style &amp; accent</span>
+            <div id="settings-accent-swatches" class="accent-swatches" role="radiogroup" aria-label="Accent colour style">
+              <button type="button" class="accent-swatch is-active" data-accent="violet"><span class="swatch-dot" style="background:#8b7cff"></span>Cove Violet</button>
+              <button type="button" class="accent-swatch" data-accent="ocean"><span class="swatch-dot" style="background:#2b8cff"></span>Ocean Cyan</button>
+              <button type="button" class="accent-swatch" data-accent="lavender"><span class="swatch-dot" style="background:#a78bfa"></span>Lavender</button>
+              <button type="button" class="accent-swatch" data-accent="emerald"><span class="swatch-dot" style="background:#22c55e"></span>Emerald</button>
+              <button type="button" class="accent-swatch" data-accent="amber"><span class="swatch-dot" style="background:#f59e0b"></span>Amber</button>
+              <button type="button" class="accent-swatch" data-accent="rose"><span class="swatch-dot" style="background:#f43f5e"></span>Rose</button>
+            </div>
+            <select id="settings-accent" class="is-hidden" aria-hidden="true">
+              <option value="violet">Violet</option>
+              <option value="ocean">Ocean</option>
+              <option value="lavender">Lavender</option>
+              <option value="emerald">Emerald</option>
+              <option value="amber">Amber</option>
+              <option value="rose">Rose</option>
+            </select>
+          </div>
+          <label class="field"><span class="field__label">Message layout</span>
+            <select id="settings-layout" class="input"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select>
+          </label>
+          <button id="settings-save-appearance" class="btn btn--primary btn--small" type="button">Save appearance</button>
+        </section>
+
+        <section data-spane="accounts" class="is-hidden">
+          <p class="hint">Switch between accounts saved on this device. Switching never mixes their data.</p>
+          <div id="settings-accounts" class="account-list"></div>
+          <button id="settings-add-account" class="btn btn--ghost btn--small" type="button">+ Add another account</button>
+        </section>
+      </div>
+    </dialog>
+
+    <input id="avatar-file" class="is-hidden" type="file" accept="image/*" />
+    <input id="banner-file" class="is-hidden" type="file" accept="image/*" />
+    <input id="space-icon-file" class="is-hidden" type="file" accept="image/png,image/jpeg,image/webp" />
+
+    <!-- Search Messages Dialog -->
+    <dialog id="search-dialog" class="dialog dialog--wide" aria-labelledby="search-dialog-title">
+      <div class="dialog__head">
+        <div>
+          <h2 id="search-dialog-title">Search messages</h2>
+          <p id="search-scope-pill" class="dialog__sub"></p>
+        </div>
+        <button id="search-close" class="icon-btn" type="button" aria-label="Close search">✕</button>
+      </div>
+      <form id="search-form" class="search-form">
+        <div class="search-form__main">
+          <input id="search-query" class="input" type="search" placeholder='Keyword or "exact phrase"…' autocomplete="off" />
+          <button id="search-submit" class="btn btn--primary" type="submit">Search</button>
+        </div>
+        <div class="search-form__filters">
+          <input id="search-sender" class="input input--small" type="text" placeholder="Sender name or @username" autocomplete="off" />
+          <label class="search-date"><span>From</span><input id="search-from" class="input input--small" type="date" /></label>
+          <label class="search-date"><span>To</span><input id="search-to" class="input input--small" type="date" /></label>
+          <button id="search-reset" class="btn btn--ghost btn--small" type="button">Clear</button>
+        </div>
+        <div id="search-types" class="type-chips" role="group" aria-label="Filter by message type">
+          <button type="button" class="type-chip" data-type="text">Text</button>
+          <button type="button" class="type-chip" data-type="links">Links</button>
+          <button type="button" class="type-chip" data-type="images">Images</button>
+          <button type="button" class="type-chip" data-type="videos">Videos</button>
+          <button type="button" class="type-chip" data-type="files">Files</button>
+          <button type="button" class="type-chip" data-type="gifs">GIFs</button>
+          <button type="button" class="type-chip" data-type="polls">Polls</button>
+        </div>
+      </form>
+      <p id="search-status" class="hint" style="margin:8px 0;"></p>
+      <div id="search-results" class="feature-list"></div>
+      <div class="dialog__foot">
+        <button id="search-more" class="btn btn--ghost btn--small is-hidden" type="button">Load more results</button>
+      </div>
+    </dialog>
+
+    <!-- Saved Messages & Collections Dialog -->
+    <dialog id="saved-dialog" class="dialog dialog--wide" aria-labelledby="saved-dialog-title">
+      <div class="dialog__head">
+        <div>
+          <h2 id="saved-dialog-title">Saved messages</h2>
+          <p class="dialog__sub">Private to your account across Spaces, DMs, and Temporary Conversations.</p>
+        </div>
+        <button id="saved-close" class="icon-btn" type="button" aria-label="Close saved messages">✕</button>
+      </div>
+      <div class="saved-toolbar">
+        <div id="saved-collections" class="type-chips"></div>
+        <button id="saved-new-col-btn" class="btn btn--ghost btn--small" type="button">+ New collection</button>
+      </div>
+      <div class="saved-search-row">
+        <input id="saved-search" class="input input--small" type="search" placeholder="Filter saved messages…" autocomplete="off" />
+        <div id="saved-col-actions" class="saved-col-actions is-hidden">
+          <button id="saved-rename-col" class="btn btn--ghost btn--small" type="button">Rename collection</button>
+          <button id="saved-delete-col" class="btn btn--ghost btn--small btn--danger-ghost" type="button">Delete collection</button>
+        </div>
+      </div>
+      <p id="saved-status" class="hint" style="margin:8px 0;"></p>
+      <div id="saved-list" class="feature-list"></div>
+    </dialog>
+
+    <!-- Space Pulse Dialog -->
+    <dialog id="pulse-dialog" class="dialog dialog--wide" aria-labelledby="pulse-dialog-title">
+      <div class="dialog__head">
+        <div>
+          <h2 id="pulse-dialog-title">Space Pulse</h2>
+          <p class="dialog__sub">Post a temporary activity status card that expires automatically.</p>
+        </div>
+        <button id="pulse-close" class="icon-btn" type="button" aria-label="Close Space Pulse">✕</button>
+      </div>
+      <div id="pulse-presets" class="type-chips" style="margin-bottom:10px;">
+        <button type="button" class="type-chip is-active" data-category="studying" data-emoji="📚">📚 Studying</button>
+        <button type="button" class="type-chip" data-category="gaming" data-emoji="🎮">🎮 Gaming</button>
+        <button type="button" class="type-chip" data-category="chat" data-emoji="💬">💬 Open to chat</button>
+        <button type="button" class="type-chip" data-category="help" data-emoji="🆘">🆘 Need help</button>
+        <button type="button" class="type-chip" data-category="watching" data-emoji="🎬">🎬 Watching</button>
+        <button type="button" class="type-chip" data-category="custom" data-emoji="⚡">⚡ Custom</button>
+      </div>
+      <form id="pulse-form" class="pulse-form">
+        <div class="pulse-form__row">
+          <input id="pulse-emoji" class="input input--small pulse-form__emoji" type="text" maxlength="12" value="📚" aria-label="Activity emoji" />
+          <input id="pulse-text" class="input" type="text" maxlength="160" placeholder="What are you up to? (optional detail)" />
+        </div>
+        <div class="pulse-form__row">
+          <label class="field field--inline">
+            <span class="field__label">Expires in</span>
+            <select id="pulse-duration" class="input input--small">
+              <option value="30">30 minutes</option>
+              <option value="60" selected>1 hour</option>
+              <option value="180">3 hours</option>
+              <option value="360">6 hours</option>
+              <option value="720">12 hours</option>
+            </select>
+          </label>
+          <button id="pulse-submit" class="btn btn--primary" type="submit">Share Pulse</button>
+        </div>
+        <p id="pulse-error" class="error" role="alert" hidden></p>
+      </form>
+      <h3 class="dialog__section-title">Active in this space</h3>
+      <div id="pulse-dialog-list" class="feature-list"></div>
+    </dialog>
+
+    <!-- Quick Catch-up Dialog -->
+    <dialog id="catchup-dialog" class="dialog dialog--wide" aria-labelledby="catchup-dialog-title">
+      <div class="dialog__head">
+        <div>
+          <h2 id="catchup-dialog-title">Quick Catch-up</h2>
+          <p id="catchup-summary" class="dialog__sub">Review unread activity without changing your read state.</p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button id="catchup-refresh" class="btn btn--ghost btn--small" type="button">Refresh</button>
+          <button id="catchup-close" class="icon-btn" type="button" aria-label="Close Catch-up">✕</button>
+        </div>
+      </div>
+      <div id="catchup-list" class="feature-list"></div>
+    </dialog>
+
+    <!-- Message Reminders Dialog -->
+    <dialog id="reminders-dialog" class="dialog dialog--wide" aria-labelledby="reminders-dialog-title">
+      <div class="dialog__head">
+        <div>
+          <h2 id="reminders-dialog-title">Message Reminders</h2>
+          <p id="reminders-status" class="dialog__sub">Jump back to messages at the exact time you scheduled.</p>
+        </div>
+        <button id="reminders-close" class="icon-btn" type="button" aria-label="Close reminders">✕</button>
+      </div>
+      <div id="reminders-list" class="feature-list"></div>
+    </dialog>
+
+    <!-- Scheduled Messages Dialog -->
+    <dialog id="scheduled-dialog" class="dialog dialog--wide" aria-labelledby="scheduled-dialog-title">
+      <div class="dialog__head">
+        <div>
+          <h2 id="scheduled-dialog-title">Scheduled messages</h2>
+          <p id="scheduled-status" class="dialog__sub">Messages in spaces and DMs that are waiting to send.</p>
+        </div>
+        <button id="scheduled-close" class="icon-btn" type="button" aria-label="Close scheduled messages">✕</button>
+      </div>
+      <p class="hint">The background job sends these every 15 minutes. Delivery can be up to 15 minutes late.</p>
+      <div id="scheduled-list" class="feature-list"></div>
+    </dialog>
+
+    <!-- Edit Scheduled Message Dialog -->
+    <dialog id="scheduled-edit-dialog" class="dialog dialog--small" aria-labelledby="scheduled-edit-title">
+      <div class="dialog__head">
+        <div>
+          <h2 id="scheduled-edit-title">Edit scheduled message</h2>
+          <p id="scheduled-edit-meta" class="dialog__sub"></p>
+        </div>
+        <button id="scheduled-edit-close" class="icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <form id="scheduled-edit-form" class="pulse-form">
+        <label class="field">
+          <span class="field__label">Message</span>
+          <textarea id="scheduled-edit-body" class="input" rows="3" maxlength="4000" required></textarea>
+        </label>
+        <label class="field">
+          <span class="field__label">Send at</span>
+          <input id="scheduled-edit-at" class="input" type="datetime-local" required />
+        </label>
+        <p id="scheduled-edit-error" class="error" role="alert" hidden></p>
+        <div class="share__actions">
+          <button id="scheduled-edit-submit" class="btn btn--primary btn--small" type="submit">Save</button>
+          <button id="scheduled-edit-cancel" class="btn btn--ghost btn--small" type="button">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Create Reminder Dialog -->
+    <dialog id="reminder-create-dialog" class="dialog dialog--small" aria-labelledby="rem-create-title">
+      <div class="dialog__head">
+        <div>
+          <h2 id="rem-create-title">Remind me later</h2>
+          <p id="rem-create-preview" class="dialog__sub"></p>
+        </div>
+        <button id="rem-create-close" class="icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="type-chips" id="rem-presets" style="margin-bottom:10px;">
+        <button type="button" class="type-chip" data-mins="15">In 15m</button>
+        <button type="button" class="type-chip is-active" data-mins="60">In 1h</button>
+        <button type="button" class="type-chip" data-mins="180">In 3h</button>
+        <button type="button" class="type-chip" data-mins="1440">Tomorrow</button>
+      </div>
+      <form id="rem-create-form" class="pulse-form">
+        <label class="field"><span class="field__label">Custom date &amp; time</span><input id="rem-create-at" class="input" type="datetime-local" required /></label>
+        <label class="field"><span class="field__label">Note (optional)</span><input id="rem-create-note" class="input" type="text" maxlength="180" placeholder="Follow up on this…" /></label>
+        <button id="rem-create-submit" class="btn btn--primary" type="submit">Set reminder</button>
+      </form>
+    </dialog>
+
+    <!-- Space Events & Shared Schedule Dialog -->
+    <dialog id="events-dialog" class="dialog dialog--wide" aria-labelledby="events-dialog-title">
+      <div class="dialog__head">
+        <div>
+          <h2 id="events-dialog-title">Space Events</h2>
+          <p class="dialog__sub">Schedule upcoming sessions and RSVP with everyone in this space.</p>
+        </div>
+        <button id="events-close" class="icon-btn" type="button" aria-label="Close Space Events">✕</button>
+      </div>
+      <form id="events-form" class="pulse-form">
+        <div class="pulse-form__row">
+          <input id="events-title" class="input" type="text" maxlength="80" placeholder="Event title (e.g. Study session, Movie night)" required />
+          <input id="events-starts" class="input input--small" type="datetime-local" required />
+        </div>
+        <div class="pulse-form__row">
+          <input id="events-location" class="input input--small" type="text" maxlength="120" placeholder="Location or link (optional)" />
+          <input id="events-desc" class="input input--small" type="text" maxlength="280" placeholder="Description (optional)" />
+          <button id="events-submit" class="btn btn--primary btn--small" type="submit">Create</button>
+        </div>
+        <p id="events-error" class="error" role="alert" hidden></p>
+      </form>
+      <h3 class="dialog__section-title">Upcoming schedule</h3>
+      <div id="events-list" class="feature-list"></div>
+    </dialog>
+
+    <div id="toast" class="toast is-hidden" role="status"></div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
